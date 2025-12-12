@@ -1,0 +1,57 @@
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-ring {
+  display: inline-block;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Sizes */
+.spinner-sm .spinner-ring {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.spinner-md .spinner-ring {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+}
+
+.spinner-lg .spinner-ring {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+.spinner-xl .spinner-ring {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+/* Colors */
+.spinner-primary .spinner-ring {
+  border-style: solid;
+  border-color: var(--primary-color) transparent var(--primary-color) transparent;
+}
+
+.spinner-white .spinner-ring {
+  border-style: solid;
+  border-color: white transparent white transparent;
+}
+
+.spinner-gray .spinner-ring {
+  border-style: solid;
+  border-color: var(--gray-400) transparent var(--gray-400) transparent;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

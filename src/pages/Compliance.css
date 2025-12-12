@@ -1,0 +1,5 @@
+.compliance-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}

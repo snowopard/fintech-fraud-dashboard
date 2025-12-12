@@ -1,0 +1,179 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTech Fraud Monitoring Dashboard</title>
+    <meta name="description" content="Real-time transaction monitoring and fraud detection dashboard" />
+    
+    <!-- Favicon (optional - add your own later) -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    
+    <!-- PWA manifest (optional) -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#111827">
+    
+    <!-- Mobile specific -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FinTech Monitor">
+    
+    <!-- Security headers (helpful for production) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' ws://localhost:3001 http://localhost:3001">
+</head>
+<body>
+    <!-- Root container where React will mount -->
+    <div id="root"></div>
+    
+    <!-- React entry point - this MUST match your src/main.jsx file -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Optional: PWA service worker (for production) -->
+    <script>
+        if ('serviceWorker' in navigator && window.location.hostname !== 'localhost') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
+    
+    <!-- Loading fallback (shown while React loads) -->
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #111827; color: white; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; z-index: 9999;">
+            <div>
+                <h1 style="font-size: 2rem; margin-bottom: 1rem;">JavaScript Required</h1>
+                <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+                    The FinTech Monitoring Dashboard requires JavaScript to function properly. 
+                    Please enable JavaScript in your browser settings and refresh the page.
+                </p>
+                <div style="display: inline-flex; gap: 1rem; align-items: center; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                    <div style="width: 24px; height: 24px; border: 3px solid rgba(59, 130, 246, 0.3); border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    <span>Loading application...</span>
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            @keyframes spin {
+                to { transform: rotate(360deg); }
+            }
+        </style>
+    </noscript>
+    
+    <!-- Global styles (loading state) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #111827;
+            color: #f9fafb;
+            overflow-x: hidden;
+        }
+        
+        #root {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Loading animation while React mounts */
+        body:not(.react-loaded) #root::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+        }
+        
+        body:not(.react-loaded) #root::after {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(59, 130, 246, 0.3);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 9999;
+        }
+        
+        /* Hide loading state when React is ready */
+        body.react-loaded #root::before,
+        body.react-loaded #root::after {
+            display: none;
+        }
+        
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+    </style>
+    
+    <!-- Script to add react-loaded class when React mounts -->
+    <script>
+        // This script adds a class to body when React finishes loading
+        // Remove the loading animation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add react-loaded class after a short delay to ensure React has mounted
+            setTimeout(() => {
+                document.body.classList.add('react-loaded');
+            }, 100);
+        });
+        
+        // Fallback: if something goes wrong, still remove loading state
+        window.addEventListener('error', function() {
+            document.body.classList.add('react-loaded');
+        });
+        
+        // Also add class when page fully loads
+        window.addEventListener('load', function() {
+            document.body.classList.add('react-loaded');
+        });
+    </script>
+</body>
+</html>

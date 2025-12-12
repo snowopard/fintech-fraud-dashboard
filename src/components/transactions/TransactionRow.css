@@ -1,0 +1,238 @@
+.transaction-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr 1fr 1fr 1fr;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--gray-200);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-items: center;
+}
+
+.transaction-row:hover {
+  background-color: var(--gray-100);
+}
+
+.transaction-row.risk-high {
+  border-left: 4px solid var(--risk-high);
+  background-color: rgba(239, 68, 68, 0.03);
+}
+
+.transaction-row.risk-medium {
+  border-left: 4px solid var(--risk-medium);
+  background-color: rgba(245, 158, 11, 0.03);
+}
+
+.transaction-row.risk-low {
+  border-left: 4px solid var(--risk-low);
+  background-color: rgba(16, 185, 129, 0.03);
+}
+
+.transaction-cell {
+  min-width: 0;
+}
+
+.date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.date {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.time {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.merchant-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.merchant-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-id {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.amount-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.amount {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.currency {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.country-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.country-flag {
+  font-size: 16px;
+}
+
+.country-name {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.risk-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.risk-reason {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.status-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.status-icon {
+  font-size: 16px;
+}
+
+.status-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--text-primary);
+}
+
+.actions-cell {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: flex-end;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-300);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.view-btn:hover {
+  border-color: var(--info-color);
+  color: var(--info-color);
+}
+
+.flag-btn:hover {
+  border-color: var(--warning-color);
+  color: var(--warning-color);
+}
+
+@media (max-width: 1200px) {
+  .transaction-row {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+  }
+  
+  .date-cell {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+  
+  .merchant-cell {
+    grid-column: 2 / 4;
+    grid-row: 1 / 2;
+  }
+  
+  .amount-cell {
+    grid-column: 4 / 5;
+    grid-row: 1 / 2;
+  }
+  
+  .country-cell {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+  
+  .risk-cell {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+  
+  .status-cell {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+  }
+  
+  .actions-cell {
+    grid-column: 4 / 5;
+    grid-row: 2 / 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .transaction-row {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(7, auto);
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+  
+  .transaction-row > * {
+    grid-column: 1 / 2;
+  }
+  
+  .transaction-row > *:nth-child(1) { grid-row: 1 / 2; }
+  .transaction-row > *:nth-child(2) { grid-row: 2 / 3; }
+  .transaction-row > *:nth-child(3) { grid-row: 3 / 4; }
+  .transaction-row > *:nth-child(4) { grid-row: 4 / 5; }
+  .transaction-row > *:nth-child(5) { grid-row: 5 / 6; }
+  .transaction-row > *:nth-child(6) { grid-row: 6 / 7; }
+  .transaction-row > *:nth-child(7) { grid-row: 7 / 8; }
+  
+  .merchant-name,
+  .amount,
+  .country-name,
+  .status-label {
+    font-size: var(--text-base);
+  }
+}

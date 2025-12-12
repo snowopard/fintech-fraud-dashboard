@@ -1,0 +1,55 @@
+/* src/pages/Audit.css */
+.audit-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.page-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.page-header h1 {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.audit-content {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  padding: var(--spacing-xl);
+  min-height: 400px;
+}
+
+/* Placeholder for audit logs content */
+.audit-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--text-muted);
+  height: 100%;
+}
+
+.audit-placeholder-icon {
+  font-size: 48px;
+  opacity: 0.5;
+  margin-bottom: var(--spacing-lg);
+}
+
+.audit-placeholder h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
