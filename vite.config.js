@@ -8,7 +8,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: '0.0.0.0',   // 👈 IMPORTANT
     port: 3000,
+    strictPort: true,
     open: true,
     proxy: {
       '/api': {
